@@ -12,7 +12,11 @@ def filter_predictions(predictions, threshold):
 def count_labels(predictions):
     # TODO 4: Return a dictionary mapping each prediction's "label" to how many
     # times it appears, for example {"cup": 2, "bottle": 1}.
-    raise NotImplementedError("TODO 4 · Count each category in inventory.py")
+    counts = {}
+    for prediction in predictions:
+        label = prediction["label"]
+        counts[label] = counts.get(label, 0) + 1
+    return counts
 
 
 def inventory_csv(counts):
